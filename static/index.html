@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Rota de Morgantha · Caixeiro Viajante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topo">
+        <h1>A Rota de Morgantha</h1>
+        <p>Problema do Caixeiro Viajante no reino de Barovia · Programação Linear</p>
+    </header>
+
+    <nav class="abas" role="tablist">
+        <button class="aba ativa" role="tab" data-aba="config">Configuração</button>
+        <button class="aba" role="tab" data-aba="busca">Busca local</button>
+        <button class="aba" role="tab" data-aba="ag">Algoritmo Genético</button>
+    </nav>
+
+    <main>
+
+        <!-- ===================== ABA 1: CONFIGURAÇÃO ===================== -->
+        <section id="aba-config" class="painel ativo" role="tabpanel">
+
+            <div class="cartao">
+                <h2>Parâmetros do problema</h2>
+
+                <fieldset>
+                    <legend>Tipo de exibição</legend>
+                    <label class="opcao">
+                        <input type="radio" name="tipo" value="fixa" checked>
+                        Fixa <span class="dica">(12 cidades de Barovia)</span>
+                    </label>
+                    <label class="opcao">
+                        <input type="radio" name="tipo" value="aleatoria">
+                        Aleatória <span class="dica">(matriz sorteada)</span>
+                    </label>
+                </fieldset>
+
+                <label class="campo">Tamanho do problema (número de cidades)
+                    <input type="number" id="tamanho" min="4" max="30" value="12" disabled>
+                </label>
+
+                <div class="acoes">
+                    <!-- PYTHON: este botão chama gerar_problema() e solucao_inicial() -->
+                    <button type="button" class="botao" id="btn-gerar">Gerar problema</button>
+                    <span class="status" id="status-problema"></span>
+                </div>
+            </div>
+
+            <!-- Preenchido pelo JS depois de gerar o problema -->
+            <div class="cartao" id="card-problema" hidden>
+                <h2>Problema gerado</h2>
+
+                <p class="contexto">
+                    A bruxa Morgantha preparou uma leva de tortas amaldiçoadas e precisa vendê-las
+                    em todas as cidades de Barovia. Partindo do seu covil (Old Bonegrinder), deve
+                    passar por cada cidade uma única vez e voltar ao covil, no <strong>menor número
+                        de dias</strong>, pois as tortas estragam sem refrigeração. Em cada trecho ela
+                    tenta vender: teste de persuasão <strong>d20 + 7 contra CD 15</strong> e, se passar,
+                    rola as tortas vendidas conforme a região.
+                </p>
+
+                <h3>Significado dos valores da matriz</h3>
+                <div class="rolagem">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th>Valor</th>
+                                <th>Região</th>
+                                <th>Dias</th>
+                                <th>Venda (se passar no teste)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="chip r1">1</span></td>
+                                <td>Estrada com viajantes desavisados</td>
+                                <td>1</td>
+                                <td>1d4</td>
+                            </tr>
+                            <tr>
+                                <td><span class="chip r2">2 – 3</span></td>
+                                <td>Acampamento</td>
+                                <td>2 a 3</td>
+                                <td>1d4 + 2</td>
+                            </tr>
+                            <tr>
+                                <td><span class="chip r4">4 – 5</span></td>
+                                <td>Cidade grande ou vilas próximas</td>
+                                <td>4 a 5</td>
+                                <td>1d4 + 3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Cidades (rótulos)</h3>
+                <ol id="lista-cidades" class="cidades" start="0"></ol>
+
+                <h3>Matriz de dias de viagem</h3>
+                <div class="rolagem">
+                    <table class="matriz" id="tabela-matriz"></table>
+                </div>
+
+                <h3>Vetor do problema</h3>
+                <p><code id="vetor"></code></p>
+
+                <h3>Solução inicial (rota sorteada)</h3>
+                <p><code id="solucao-inicial"></code></p>
+                <p class="resumo" id="custo-inicial"></p>
+            </div>
+        </section>
+
+        <!-- ===================== ABA 2: BUSCA LOCAL ===================== -->
+        <section id="aba-busca" class="painel" role="tabpanel">
+
+            <div class="cartao">
+                <h2>Busca local</h2>
+
+                <label class="campo">Método
+                    <select id="metodo">
+                        <option value="subida_tentativas">Subida de Encosta (tentativas)</option>
+                        <option value="subida_por_item">Subida de Encosta (por item)</option>
+                        <option value="tempera">Têmpera</option>
+                    </select>
+                </label>
+
+                <div class="grade">
+                    <label class="campo">Total de tentativas
+                        <input type="number" id="t_max" min="1" value="3" disabled>
+                    </label>
+                    <label class="campo">Temperatura inicial (Ti)
+                        <input type="number" id="Ti" min="0" step="any" placeholder="vazio = automática" disabled>
+                    </label>
+                    <label class="campo">Temperatura final (Tf)
+                        <input type="number" id="Tf" min="0" step="any" value="0.001" disabled>
+                    </label>
+                    <label class="campo">Fator redutor (Fr)
+                        <input type="number" id="Fr" min="0.01" max="0.99" step="0.01" value="0.8" disabled>
+                    </label>
+                </div>
+
+                <div class="acoes">
+                    <!-- PYTHON: chama os métodos de busca local e gera o PDF comparativo -->
+                    <button type="button" class="botao" id="btn-busca">Executar</button>
+                    <span class="dica">Executa a análise comparativa entre os métodos e gera o relatório em PDF.</span>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <h2>Resultados</h2>
+                <p class="resumo" id="resumo-busca"></p>
+
+                <h3>Log da busca local</h3>
+                <div class="saida" id="saida-busca" aria-live="polite">Aguardando execução…</div>
+
+                <h3>Simulação de vendas na melhor rota</h3>
+                <div class="saida" id="vendas-busca" aria-live="polite"></div>
+
+                <div id="comparativo-busca" class="rolagem"></div>
+
+                <div class="acoes" style="margin-top: 16px;">
+                    <button type="button" class="botao secundario" id="btn-pdf">Gerar relatório PDF</button>
+                    <span class="dica" id="status-pdf"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ABA 3: ALGORITMO GENÉTICO ===================== -->
+        <!-- ===================== ABA 3: ALGORITMO GENÉTICO ===================== -->
+<section id="aba-ag" class="painel" role="tabpanel">
+
+    <div class="cartao">
+        <h2>Algoritmo Genético</h2>
+        <p class="contexto">
+            🚧 <strong>Em desenvolvimento.</strong> Esta funcionalidade será
+            implementada nas próximas aulas. Por enquanto, use a aba
+            <em>Busca local</em> para executar os métodos disponíveis e
+            gerar o relatório em PDF.
+        </p>
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

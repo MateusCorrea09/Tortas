@@ -1,0 +1,35 @@
+    No domínio de Strahd, a bruxa Morgantha precisa vender suas tortas amaldiçoadas em todas as cidades
+do reino. Para não levantar suspeitas, não pode repetir nenhuma, e deve voltar ao seu covil, o Old 
+Bonegrinder. Como as tortas estragam sem refrigeração, ela quer minimizar os dias de viagem. 
+    Além disso, o resultado da venda em cada trecho é incerto, por isso é decidido com mecânicas de RPG.
+
+Modelagem como Caixeiro Viajante
+    Cidades: V = {0, 1, ..., A-1}, com A = 12 e a cidade 0 sendo o covil.
+    Matriz: D[i][j] ∈ {1, 2, 3, 4, 5} é o trecho entre as cidades i e j, com D[i][i] = 0 e D simétrica.
+    O valor tem duas leituras: os dias de viagem e o tipo de região:
+
+Valor	|  Região	                                  |     Dias
+1	    |  Estrada com grupo de viajantes desavisados |       1
+2 a 3	|  Acampamento	                              |     2 a 3
+4 a 5	|  Cidade grande ou grupo de vilas próximas	  |     4 a 5
+
+Restrições: toda cidade aparece exatamente uma vez; o percurso é um ciclo, voltando ao covil.
+
+Método de busca (determinístico)
+    Solução inicial: permutação aleatória das cidades.
+    Vizinhança por item: escolhe-se um item da rota e trocam-se suas posições com cada um dos outros
+        11 itens, gerando 11 sucessores. Se algum for melhor que a solução atual, o melhor sucessor 
+        passa a ser a solução atual.
+    Critério de parada com tentativas: a cada item sem sucessor melhor, um contador soma +1. A busca
+            termina quando o contador atinge t_max (no seu teste, t_max = 3).
+
+Componente aleatório: o sistema de dados do RPG
+    Teste de persuasão: rola d20 + 7 contra CD 15. Passa se o total for ≥ 15, o que exige d20 ≥ 8,
+        ou seja, 65% de chance (13 de 20).
+
+Relação entre os dois objetivos
+    Objetivo principal: minimizar os dias, f(s).
+    Objetivo secundário: informar as tortas vendidas, E[V(s)].
+    Tensão: regiões de valor alto levam mais dias, mas vendem mais. Reduzir dias tende a reduzir vendas, 
+        então os dois objetivos não são totalmente alinhados, o que torna o problema mais interessante.
+
