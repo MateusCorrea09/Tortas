@@ -1,7 +1,7 @@
 import math
 import random
-from model.avalia import avalia
-from model.gerar_vizinhos import gerar_vizinho
+from model.p1.avalia import avalia
+from model.p1.gerar_vizinhos import gerar_vizinho
 
 def estimar_temperatura_inicial(solucao, matriz, p0=0.99):
     custo_base = avalia(solucao, matriz)

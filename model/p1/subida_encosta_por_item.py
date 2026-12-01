@@ -1,5 +1,5 @@
-from model.avalia import avalia
-from model.gerar_vizinhos_do_item import gerar_vizinhos_do_item
+from model.p1.avalia import avalia
+from model.p1.gerar_vizinhos_do_item import gerar_vizinhos_do_item
 
 
 def subida_encosta_por_item(inicial, matriz, max_rodadas = 100, mostrar_passos = True, parar_no_primeiro_fracasso = True):

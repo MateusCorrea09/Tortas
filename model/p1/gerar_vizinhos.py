@@ -16,3 +16,5 @@ def gerar_vizinhos(solucao):
             vizinho[i], vizinho[j] = vizinho[j], vizinho[i]  # troca as posições
             vizinhos.append(vizinho)
     return vizinhos
+lista = [0,4,3,1,2]
+print(gerar_vizinhos(lista))

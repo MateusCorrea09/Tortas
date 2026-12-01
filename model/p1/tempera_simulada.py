@@ -1,8 +1,8 @@
 import math
 import random
 
-from model.avalia import avalia
-from model.gerar_vizinhos import gerar_vizinho
+from model.p1.avalia import avalia
+from model.p1.gerar_vizinhos import gerar_vizinho
 
 
 def tempera_simulada(Si, Vi, matriz, Ti=500, Tf=0.001, Fr=0.8, iteracoes_por_temperatura=1, mostrar_passos=True):

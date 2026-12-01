@@ -1,5 +1,4 @@
 '''import random
-
 def solucao_inicial(cidades):
     solucao = cidades.copy()
     random.shuffle(solucao)

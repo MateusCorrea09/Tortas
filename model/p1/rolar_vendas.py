@@ -1,4 +1,4 @@
-from model.dados import rolar_dados
+from model.p1.dados import rolar_dados
 
 
 def rolar_vendas(valor_regiao):

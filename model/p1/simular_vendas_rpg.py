@@ -1,5 +1,5 @@
-from model.teste_persuasao import teste_persuasao
-from model.rolar_vendas import rolar_vendas
+from model.p1.teste_persuasao import teste_persuasao
+from model.p1.rolar_vendas import rolar_vendas
 
 def simular_vendas_rpg(solucao, matriz, bonus=7, cd=15, mostrar_passos=False):
     inicio = solucao.index(0)

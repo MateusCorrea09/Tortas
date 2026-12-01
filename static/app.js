@@ -178,6 +178,22 @@ $("btn-busca").addEventListener("click", (ev) =>
         Tf: numero("Tf"),
         Fr: numero("Fr"),
     }));
+/* ------------------------ Botões do AG ------------------------ */
+const btnAG        = $("btn-ag");
+const btnAGAnalise = $("btn-ag-analise");
+
+if (btnAG) {
+    btnAG.addEventListener("click", (ev) =>
+        executar(ev.currentTarget, "ag", API.ag, parametrosAG()));
+}
+
+if (btnAGAnalise) {
+    btnAGAnalise.addEventListener("click", (ev) =>
+        executar(ev.currentTarget, "ag", API.agAnalise, parametrosAG()));
+}
+if (r.historico && r.historico.length) {
+    partes.push(`Convergência: ${r.historico[0]} → ${r.historico[r.historico.length - 1]} dias`);
+}
 function parametrosAG() {
     return {
         populacao: numero("populacao"),
@@ -185,6 +201,7 @@ function parametrosAG() {
         taxa_cruzamento: numero("taxa_cruzamento"),
         taxa_mutacao: numero("taxa_mutacao"),
         intervalo: numero("intervalo"),
+        metodo: $("metodo_ag") ? $("metodo_ag").value : "roleta",   // ← novo
     };
 }
 
@@ -216,5 +233,15 @@ async function iniciar() {
     } catch (_) {
         /* ainda não existe problema: o usuário gera na aba Configuração */
     }
+}
+function parametrosAG() {
+    return {
+        populacao: numero("populacao"),
+        geracoes: numero("geracoes"),
+        taxa_cruzamento: numero("taxa_cruzamento"),
+        taxa_mutacao: numero("taxa_mutacao"),
+        intervalo: numero("intervalo"),
+        metodo: $("metodo_ag") ? $("metodo_ag").value : "roleta",   // ← novo
+    };
 }
 iniciar();

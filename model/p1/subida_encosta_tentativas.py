@@ -1,5 +1,5 @@
-from model.avalia import avalia
-from model.gerar_vizinhos_do_item import gerar_vizinhos_do_item
+from model.p1.avalia import avalia
+from model.p1.gerar_vizinhos_do_item import gerar_vizinhos_do_item
 
 
 def subida_encosta_tentativas(inicial, matriz, t_max, mostrar_passos=True, zerar_ao_melhorar=False, max_iteracoes=10000):

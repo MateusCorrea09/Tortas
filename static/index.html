@@ -173,19 +173,67 @@
 
         <!-- ===================== ABA 3: ALGORITMO GENÉTICO ===================== -->
         <!-- ===================== ABA 3: ALGORITMO GENÉTICO ===================== -->
+<!-- ===================== ABA 3: ALGORITMO GENÉTICO ===================== -->
 <section id="aba-ag" class="painel" role="tabpanel">
 
     <div class="cartao">
         <h2>Algoritmo Genético</h2>
         <p class="contexto">
-            🚧 <strong>Em desenvolvimento.</strong> Esta funcionalidade será
-            implementada nas próximas aulas. Por enquanto, use a aba
-            <em>Busca local</em> para executar os métodos disponíveis e
-            gerar o relatório em PDF.
+            O AG simula uma população de rotas que evolui por seleção, cruzamento
+            e mutação. Aumente o número de gerações para deixar a busca mais
+            profunda; aumente a taxa de mutação para explorar mais o espaço.
         </p>
+
+        <div class="grade">
+            <label class="campo">Tamanho da população
+                <input type="number" id="populacao" min="2" max="200" value="30">
+            </label>
+            <label class="campo">Número de gerações
+                <input type="number" id="geracoes" min="1" max="500" value="50">
+            </label>
+            <label class="campo">Taxa de cruzamento (tc)
+                <input type="number" id="taxa_cruzamento" min="0" max="1" step="0.05" value="0.8">
+            </label>
+            <label class="campo">Taxa de mutação (tm)
+                <input type="number" id="taxa_mutacao" min="0" max="1" step="0.05" value="0.2">
+            </label>
+            <label class="campo">Intervalo de exibição
+                <input type="number" id="intervalo" min="1" max="100" value="10">
+            </label>
+            <label class="campo">Método de seleção
+                <select id="metodo_ag">
+                    <option value="roleta">Roleta</option>
+                    <option value="torneio">Torneio</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="acoes">
+            <button type="button" class="botao" id="btn-ag">Executar AG</button>
+            <button type="button" class="botao secundario" id="btn-ag-analise">
+                Análise comparativa + PDF
+            </button>
+            <span class="dica">
+                A análise roda o AG com roleta e torneio e gera o relatório em PDF.
+            </span>
+        </div>
+    </div>
+
+    <div class="cartao">
+        <h2>Resultados</h2>
+        <p class="resumo" id="resumo-ag"></p>
+
+        <h3>Log do algoritmo genético</h3>
+        <div class="saida" id="saida-ag" aria-live="polite">Aguardando execução…</div>
+
+        <h3>Simulação de vendas na melhor rota</h3>
+        <div class="saida" id="vendas-ag" aria-live="polite"></div>
+
+        <div id="comparativo-ag" class="rolagem"></div>
     </div>
 
 </section>
+    </section>
 
     </main>
 
